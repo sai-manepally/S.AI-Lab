@@ -15,7 +15,7 @@ Discovery was performed with read-only checks on the internal workspace and syst
 | Ollama | Installed from the official installer; bundled CLI is 0.40.25; local API is listening on `127.0.0.1:11434`; standard `ollama` command is not on PATH because installer could not complete its `sudo` symlink step |
 | Ollama model | `qwen3.5:4b` downloaded successfully (4.0 GB); no models existed before setup |
 | Test tooling | `pytest` 8.4.2 installed in `.venv`; `uv` is not installed |
-| IDE | IntelliJ IDEA 2026.3.2 (build 263.9005.84); Python Community Edition 263.9005.84 loaded after restart; project Python SDK is not configured yet |
+| IDE | IntelliJ IDEA 2026.3.2 (build 263.9005.84); Python Community Edition 263.9005.84 loaded after restart; project SDK resolves to `.venv/bin/python` (Python 3.9.6) |
 | Workspace | Existing project was otherwise empty and had no commits |
 
 ## Architecture proposal
@@ -36,7 +36,7 @@ Discovery was performed with read-only checks on the internal workspace and syst
 
 ## Setup status
 
-The agreed folders, Python environment, test runner, Ollama model, and compatible IntelliJ Python plugin are installed. The plugin loaded after restart. Select `$PROJECT_DIR$/.venv/bin/python` as the project interpreter to complete IDE setup. Run the bundled Ollama CLI by its full path until the PATH link is configured through the normal installer flow.
+The agreed folders, Python environment, test runner, Ollama model, and compatible IntelliJ Python plugin are installed. IntelliJ loaded the plugin and resolved the project SDK to `$PROJECT_DIR$/.venv/bin/python`. Run the bundled Ollama CLI by its full path until the PATH link is configured through the normal installer flow.
 
 ### Verification record
 
@@ -50,8 +50,9 @@ The agreed folders, Python environment, test runner, Ollama model, and compatibl
 | Benchmark prompt | "In one short sentence, explain why an AI system needs evaluation tests." |
 | 4K context | 26 prompt tokens; 30 generated tokens; 36.44 generated tokens/sec; 0.936 sec elapsed |
 | 8K context | 26 prompt tokens; 30 generated tokens; 35.03 generated tokens/sec; 0.907 sec elapsed |
-| IntelliJ Python plugin | JetBrains Python Community Edition 263.9005.84 loaded after restart; project interpreter selection pending |
-| IntelliJ log note | One error was logged while loading an optional Python import-ranking ML model component; Python plugin startup and interpreter discovery continued. Python run configuration has not yet been exercised in the IDE |
+| IntelliJ Python plugin | JetBrains Python Community Edition 263.9005.84 loaded after restart; project SDK resolves to `.venv/bin/python` |
+| IntelliJ Python SDK | IDE log confirms SDK update and Python skeleton/package scans for Python 3.9.6 |
+| IntelliJ log note | One error was logged while loading an optional Python import-ranking ML model component; Python plugin startup, SDK resolution, and skeleton/package scans continued |
 
 The benchmark measures short-prompt warm inference at two configured context ceilings. It does not prove that a full 4K/8K token prompt fits comfortably, and it is not a quality comparison. Model loading was already complete for these runs. Rerun on the target Mac if the service or model is updated.
 
