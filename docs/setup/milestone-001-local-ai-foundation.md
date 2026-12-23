@@ -15,7 +15,7 @@ Discovery was performed with read-only checks on the internal workspace and syst
 | Ollama | Installed from the official installer; bundled CLI is 0.40.25; local API is listening on `127.0.0.1:11434`; standard `ollama` command is not on PATH because installer could not complete its `sudo` symlink step |
 | Ollama model | `qwen3.5:4b` downloaded successfully (4.0 GB); no models existed before setup |
 | Test tooling | `pytest` 8.4.2 installed in `.venv`; `uv` is not installed |
-| IDE | IntelliJ IDEA 2026.3.2; project metadata is Java module metadata with no Python SDK configured. Python plugin presence could not be established from the installed plugin files |
+| IDE | IntelliJ IDEA 2026.3.2 (build 263.9005.84); JetBrains Python Community Edition plugin 263.9005.84 is installed in the user plugin directory and awaits an IDE restart; project Python SDK is not configured yet |
 | Workspace | Existing project was otherwise empty and had no commits |
 
 ## Architecture proposal
@@ -36,7 +36,7 @@ Discovery was performed with read-only checks on the internal workspace and syst
 
 ## Setup status
 
-The agreed folders, Python environment, test runner, and Ollama model are installed. Run the bundled Ollama CLI by its full path until the PATH link is configured through the normal installer flow.
+The agreed folders, Python environment, test runner, Ollama model, and compatible IntelliJ Python plugin are installed. The Python plugin requires an IDE restart before use. After restart, select `$PROJECT_DIR$/.venv/bin/python` as the project interpreter. Run the bundled Ollama CLI by its full path until the PATH link is configured through the normal installer flow.
 
 ### Verification record
 
@@ -50,6 +50,7 @@ The agreed folders, Python environment, test runner, and Ollama model are instal
 | Benchmark prompt | "In one short sentence, explain why an AI system needs evaluation tests." |
 | 4K context | 26 prompt tokens; 30 generated tokens; 36.44 generated tokens/sec; 0.936 sec elapsed |
 | 8K context | 26 prompt tokens; 30 generated tokens; 35.03 generated tokens/sec; 0.907 sec elapsed |
+| IntelliJ Python plugin | JetBrains Python Community Edition 263.9005.84 installed; IDE restart and interpreter selection pending |
 
 The benchmark measures short-prompt warm inference at two configured context ceilings. It does not prove that a full 4K/8K token prompt fits comfortably, and it is not a quality comparison. Model loading was already complete for these runs. Rerun on the target Mac if the service or model is updated.
 
