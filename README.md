@@ -8,6 +8,8 @@ Initial environment discovery and setup notes are in [docs/setup/milestone-001-l
 
 The first assistant implementation is in [projects/personal-ai-assistant](projects/personal-ai-assistant/README.md).
 
+The Week 2 evaluation harness is in [projects/llm-evaluation](projects/llm-evaluation/README.md).
+
 ## Workspace layout
 
 - `docs/` — architecture, setup, and learning notes
