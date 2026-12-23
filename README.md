@@ -6,6 +6,8 @@ Sai AI Lab is a local-first engineering workspace for building and evaluating AI
 
 Initial environment discovery and setup notes are in [docs/setup/milestone-001-local-ai-foundation.md](docs/setup/milestone-001-local-ai-foundation.md).
 
+The first assistant implementation is in [projects/personal-ai-assistant](projects/personal-ai-assistant/README.md).
+
 ## Workspace layout
 
 - `docs/` — architecture, setup, and learning notes
