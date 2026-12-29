@@ -1,0 +1,20 @@
+services:
+  hermes:
+    image: nousresearch/hermes-agent:v1.1.0
+    platform: linux/arm64
+    init: true
+    stdin_open: true
+    tty: true
+    security_opt:
+      - no-new-privileges:true
+    pids_limit: 256
+    mem_limit: 3g
+    cpus: 2.0
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,size=256m
+    # Requires Docker Desktop's "Enable host networking" setting.
+    # This gives Hermes access to host localhost TCP/UDP services.
+    network_mode: host
+    volumes:
+      - ../../runtime/hermes/data:/opt/data
+      - ../../runtime/hermes/workspace:/workspace

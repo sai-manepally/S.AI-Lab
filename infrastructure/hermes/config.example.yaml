@@ -1,0 +1,34 @@
+# Copy this file to runtime/hermes/data/config.yaml before first use.
+# The runtime copy is private and is excluded from Git.
+model:
+  provider: custom
+  model: qwen3.5:4b-64k
+  base_url: http://127.0.0.1:11434/v1
+  api_key: "none"
+  # Hermes tool use requires at least 64K. Ollama's /v1 endpoint ignores per-request context,
+  # so this model must be created from infrastructure/ollama/Modelfile.qwen3.5-64k first.
+  context_length: 65536
+  ollama_num_ctx: 65536
+
+agent:
+  disabled_toolsets:
+    - browser
+    - web
+    - computer_use
+    - cronjob
+    - delegation
+    - connections
+    - messaging
+    - code_execution
+    - tts
+    - vision
+    - skills
+    - session_search
+    # Keep agent actions disabled until each scope is validated in the runtime.
+    - file
+    - terminal
+    - memory
+    - todo
+    - image_gen
+
+# No cloud provider, API key, MCP server, or external messaging integration is configured.

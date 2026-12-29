@@ -11,6 +11,12 @@ htmlcov/
 .env.*
 !.env.example
 
+# Hermes runtime state, conversations, memory, credentials, and documents
+runtime/hermes/data/**
+runtime/hermes/workspace/**
+!runtime/hermes/data/.gitkeep
+!runtime/hermes/workspace/.gitkeep
+
 # IDE and operating system files
 .idea/
 .DS_Store
