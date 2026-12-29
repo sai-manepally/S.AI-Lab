@@ -1,4 +1,4 @@
-# Sai AI Lab
+# S.AI
 
 **A local-first AI engineering portfolio in progress.** I am applying my Senior QA Automation/SDET background to practical AI Quality Engineering work: deterministic evaluation, local model integration, agent boundaries, and security-focused validation.
 
