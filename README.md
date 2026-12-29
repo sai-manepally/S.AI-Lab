@@ -4,6 +4,14 @@
 
 This repository is an engineering learning project. It does not claim production AI experience or a finished personal AI agent.
 
+![Current milestone: 003 active](https://img.shields.io/badge/Milestone_003-Active-orange)
+![Local inference: verified](https://img.shields.io/badge/Local_inference-Verified-brightgreen)
+![Clarify tool: verified](https://img.shields.io/badge/Clarify_tool-Verified-brightgreen)
+![Runtime isolation: pending](https://img.shields.io/badge/Runtime_isolation-Pending-yellow)
+![Automated tests: 27 passing](https://img.shields.io/badge/Tests-27_passing-brightgreen)
+
+**Current focus:** finish secure runtime validation for Hermes, then move to Milestone 004: advanced LLM quality evaluation.
+
 ## Current status
 
 | Area | Verified status |
@@ -11,9 +19,9 @@ This repository is an engineering learning project. It does not claim production
 | Python test suite | 27 passed in the latest recorded run. Includes mocked application tests and static configuration security tests; it does not call a live model. |
 | LLM evaluation | Four synthetic cases run in mock mode. All four passed as a harness smoke check, not as model-quality evidence. |
 | Native Ollama | Ollama 0.40.25 loaded the local `qwen3.5:4b-64k` alias at 65,536 context. A synthetic tool-call request returned one call in 2.854 seconds (not executed); `ollama ps` reported 4.4 GB, 100% GPU, MLX, and system memory free was 52%. |
-| Hermes in Docker | Official v1.1.0 image returned the requested exact response in one-shot chat. In the interactive TUI, the sole enabled tool `clarify` made one observed call in 91.0 seconds. The TUI call was not continued with a user answer. Startup previously reported auto-updating four bundled plugins; this was unexpected. |
+| Hermes in Docker | Official v1.1.0 image returned the requested exact response in one-shot chat. In the interactive TUI, the sole enabled tool `clarify` made one observed call in 91.0 seconds. The call was not continued with a user answer. Startup previously reported auto-updating four bundled plugins; review of that behavior is pending. |
 | Hermes to Ollama | Hermes returned `local model connected`; `ollama ps` confirmed `qwen3.5:4b-64k` at 65,536 context, 4.1 GB, 100% GPU, MLX. |
-| Runtime isolation | Static Compose/mount checks pass. Runtime mount, user, and network isolation have not been independently validated. |
+| Runtime isolation | Static Compose/mount checks pass. Effective runtime mounts, container user, and network isolation have not been independently validated. |
 
 ## Architecture
 
@@ -37,13 +45,13 @@ flowchart LR
   Eval --> Mock
   CLI -->|loopback API| Ollama
   Ollama --> Model
-  Hermes --> Internal
+  Hermes --> HostNet
   HostNet -->|one-shot chat, 65,536 context| Ollama
   Hermes --> Data
   Hermes --> Work
 ~~~
 
-The Python assistant uses Ollama through loopback on the Mac. Hermes uses Docker Desktop host networking with two dedicated runtime mounts and no published ports; this gives it broader access to host-local services. A one-shot Hermes query succeeded through the native Ollama alias, and `ollama ps` confirmed context 65,536. Hermes tool execution and runtime isolation are still unverified. The four-case evaluator currently has only a deterministic scripted provider.
+The Python assistant uses Ollama through loopback on the Mac. Hermes uses Docker Desktop host networking with two dedicated runtime mounts and no published ports; this gives it broader access to host-local services. A one-shot Hermes query succeeded through the native Ollama alias, and `ollama ps` confirmed context 65,536. One interactive `clarify` tool call was observed. Runtime isolation and a full clarify question-and-answer cycle remain unverified. The four-case evaluator currently has only a deterministic scripted provider.
 
 ## Implemented slices
 
@@ -93,10 +101,15 @@ See [AGENTS.md](AGENTS.md), the [security policy](docs/setup/security-policy.md)
 
 ## Roadmap
 
-1. Verify a complete clarify question-and-answer cycle and review the unexpected bundled plugin auto-update behavior.
-2. Verify effective mounts, runtime permissions, and tool restrictions with synthetic checks.
-3. Add real-model evaluation behind a clearly separated integration-test marker and a controlled local baseline.
-4. Extend accuracy, grounding, instruction-following, consistency, latency, structured-output, and regression evaluations.
-5. Build RAG, agentic UI testing, AI security, and reliability-monitoring projects.
+### Milestone 003 — Secure local Hermes agent · in progress
+
+- **Done:** local Qwen 3.5 4B alias at 65,536 context, Hermes-to-Ollama chat, static security checks, and one interactive `clarify` call.
+- **Next:** inspect effective container mounts and user, validate runtime boundaries with synthetic files, review the bundled plugin auto-update behavior, and complete a clarify reply cycle.
+
+### Milestone 004 — Advanced LLM quality evaluation · next
+
+Implement measurable checks for accuracy, grounding, instruction following, consistency, latency, structured output, and regression. Keep mocked tests separate from local-model integration results.
+
+Later milestones cover RAG quality, bounded Playwright agents, AI security and guardrails, and reliability monitoring.
 
 The detailed plan and portfolio drafts are in [docs/learning-notes/career-roadmap.md](docs/learning-notes/career-roadmap.md) and [docs/portfolio/linkedin-showcase-draft.md](docs/portfolio/linkedin-showcase-draft.md).
